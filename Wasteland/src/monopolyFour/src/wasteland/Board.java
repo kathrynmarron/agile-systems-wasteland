@@ -6,7 +6,7 @@ package monopolyFour.src.wasteland;
 
 
 /**
- * 
+ *  
  */
 public class Board {
 	private static final int MAX_BOARD_SIZE = 12;
@@ -79,6 +79,9 @@ public class Board {
 		if (newPosition >= MAX_BOARD_SIZE) {
 			newPosition = newPosition - MAX_BOARD_SIZE;
 			player.addPlayerBalance(PASS_GO_VALUE);
+			System.out.println();
+			System.out.println(Colour.BOLD.getCode() +  player.getPlayerName() + " has passed through The Refuge! $" + PASS_GO_VALUE + " added to balance!" + Colour.RESET.getCode());
+			System.out.println();
 		}
 
 		// System.out.println(newPosition);

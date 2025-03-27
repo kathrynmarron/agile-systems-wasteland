@@ -10,7 +10,7 @@ public class FreeTile extends Tile {
         super(areaName, false);
     }
 
-    @Override
+    @Override 
     public void displayInfo() {
         System.out.println(getAreaName() + ": Special tile with no purchasable status.");
     }

@@ -9,7 +9,7 @@ import java.util.ArrayList;
 public class Reader {
 
     private final static String FILE_NAME = "GameBoard[1].csv";
-    private final static String FOOD_PRODUCTION = "food_production";
+    private final static String FOOD_PRODUCTION = "food_production"; 
     private final static String WATER_SUPPLY = "water_supply";
     private final static String POWER_GRID = "power_grid";
     private final static String KNOWLEDGE_TECH = "knowledge_tech";
@@ -62,13 +62,13 @@ public class Reader {
         }
 
         // Add special tiles
-        board.set(0, new FreeTile("Go"));
-        board.set(5, new FreeTile("Free Parking"));
+        board.set(0, new FreeTile("THE REFUGE"));
+        board.set(6, new FreeTile("THE WASTES"));
 
         // Fill remaining tiles while skipping index 5
         int boardIndex = 1;
         for (Tile tile : tiles) {
-            if (boardIndex == 5) {
+            if (boardIndex == 6) {
                 boardIndex++;
             }
             board.set(boardIndex, tile);

@@ -9,7 +9,7 @@ import java.util.ArrayList;
 /**
  * concrete base class for player 
  */
-public class Player {
+public class Player { 
 
 	// constants for the starting balance
 
@@ -140,22 +140,12 @@ public class Player {
 	public void setPlayerStartingBalance() {
 		currentBalance = STARTING_BALANCE;
 	}
-
-	/**
-	 * 
-	 * @return
-	 */
-	public void isMoneyNotZero() {
-		if (currentBalance <= ZER0_BALANCE) {
-			
-		}
-
-		
-
-	}
 	
+	/**
+	 * check if balance has gone below zero and call bankruptcy
+	 */
 	public void moneyIsZero() {
-		if (currentBalance == ZER0_BALANCE) {
+		if (currentBalance < ZER0_BALANCE) {
 			bankruptcy();
 		}
 	}
@@ -164,17 +154,19 @@ public class Player {
     public void bankruptcy() {
     	int returnValue = 0;
     	
-    	if(currentBalance == ZER0_BALANCE && ownedProperty.size() != 0) {
+    	if(currentBalance <= ZER0_BALANCE && ownedProperty.size() != 0) {
     		System.out.println(playerName +" is bankrupt - your assets are being liquidated!");
     		for(Property property : ownedProperty) {
     			property.setUpgradeStatus(0);
-    			property.isPurchasable();
+    			property.setPurchasable(true);
+    			property.setOwner(null); //might need testing of this....??
     			returnValue += property.getAreaCost()/2;
     		}
     		ownedProperty.clear();
     		currentBalance = returnValue;
+    		moneyIsZero();
  
-    	} else if (currentBalance == ZER0_BALANCE && ownedProperty.size()==0) {
+    	} else if (currentBalance <= ZER0_BALANCE && ownedProperty.size()==0) {
     		System.out.println(playerName +" is bankrupt - you are out!");
     		//remember to remove player from the player index
     		
@@ -192,6 +184,15 @@ public class Player {
 
 	public void setColour(Colour colour) {
 		this.colour = colour;
+	}
+	
+	/**
+	 * @author Claire
+	 * prints to console players current balance
+	 * @param player whose currency is to be displayed
+	 */
+	public void printCurrentBalance() {
+		System.out.println(this.getPlayerName() + "'s current balance is : $" + this.getCurrentBalance());
 	}
 
 	

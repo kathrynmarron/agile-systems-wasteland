@@ -8,8 +8,12 @@ import java.util.Scanner;
  * The MainMenu class is responsible for presenting the main menu of the
  * Apoc-opoly game, handling player input for the number of players, gathering
  * the names of players, and determining the player order based on dice rolls.
+ * @author Thomas
+ * @author James
+ * @author Claire
+ * 
  */
-public class MainMenu {
+public class MainMenu { 
 
 	// TEXT FORMAT
 	private static final String RED = "\u001B[31m"; // Red
@@ -58,9 +62,10 @@ public class MainMenu {
 			Thread.sleep(5000); // Simulate loading time
 			animation.stop(); // Stop animation
 			System.out.print("\rLoading complete!\n");
-
-			System.out.printf("\n%sWelcome to Apoc-opoly!%s", BOLD, RESET);
-			System.out.printf("\n%sPrepare to rebuild the world.%s", BOLD, RESET);
+			printBreak();
+			System.out.printf("%sWelcome to Apoc-opoly!%s", BOLD, RESET);
+			System.out.printf("\n%sPrepare to rebuild the world.%s\n", BOLD, RESET);
+			printBreak();
 			System.out.printf("\n%sHow many players do you have today? (2-4)%s\n", BOLD, RESET);
 
 			// Get the number of players
@@ -126,7 +131,8 @@ public class MainMenu {
 			// Roll dice for each player to determine order
 			System.out.println("\n" + BOLD + "Let's roll the dice to determine the player order!" + RESET);
 			for (Player player : players) {
-				System.out.println(player.getPlayerName() + ", press Enter to roll the dice...");
+				System.out.println();
+				System.out.println(player.getPlayerName() + ", press ENTER to roll the dice...");
 				scanner.nextLine(); // Wait for player to press Enter
 				int roll = Dice.rollTwoDSix(); // Roll two dice
 				player.setPlayerIndex(roll); // Temporarily use playerIndex to store the roll
@@ -171,7 +177,9 @@ public class MainMenu {
 	                break;
 	            }
 
+	            printBreak();
 	            System.out.println("\nDisplaying Game Board\n");
+	            printBreak();
 	            pause(1);
 	            System.out.println("\n");
 	            Reader.displayBoard(board);
@@ -194,8 +202,11 @@ public class MainMenu {
 		boolean playerTurn = true;
 
 		while (playerTurn) {
-			System.out.println("\n" + BOLD + player.getColour().getCode() + player.getPlayerName().toUpperCase() + " TURN" + RESET + "\n");
-			System.out.println(player.getPlayerName() + "'s current balance is : " + player.getCurrentBalance());
+			printBreak();
+			System.out.println("\n" + BOLD + player.getColour().getCode() + player.getPlayerName().toUpperCase() + "'s TURN" + RESET + "\n");
+			printBreak();
+			player.printCurrentBalance();
+			printBreak();
 			System.out.println("What would you like to do:");
 			System.out.println("1. Move " + RED + "(WARNING: Moving will end turn)" + RESET);
 			System.out.println("2. Trade");
@@ -208,15 +219,15 @@ public class MainMenu {
 			switch (playerChoice) {
 
 			case "1", "one", "move":
-				System.out.println("Moving player...");
+				System.out.println("Rolling dice...");
 
 //			System.out.println("Before Moving" + player.getPlayerName());
 //			System.out.println(player.getCurrentLocationIndex());
 
 			player.setCurrentLocationIndex(Board.movePlayer(player.getCurrentLocationIndex(), player));
-//
-			System.out.println("After moving " + BOLD + player.getPlayerName() + RESET + "\n");
-			System.out.println(BOLD + board.get(player.getCurrentLocationIndex()).getAreaName() + RESET + "\n");
+			printBreak();
+			System.out.println(player.getColour().getCode() + player.getPlayerName() + RESET + " has landed on " + board.get(player.getCurrentLocationIndex()).getAreaNameWithColour());
+			printBreak();
 			
 			Tile currentTile = board.get(player.getCurrentLocationIndex());
 			
@@ -228,15 +239,15 @@ public class MainMenu {
 				RentPaying.payRent(player, (Property) currentTile);
 			} else 
 				
-				System.out.println("Press any key to continue");
+				System.out.println("Press ENTER to continue");
 				scanner.nextLine();
 				playerTurn = false;
 				break;
 
 			case "2", "two", "trade":
 				System.out.println("Trading...");
-				// Trade.trade
-				System.out.println("Press any kwy to continue");
+				Trade.TradeStart(scanner,  player);
+				System.out.println("Press ENTER to continue");
 				scanner.nextLine();
 				break;
 			case "3", "three", "upgrade":
@@ -245,11 +256,14 @@ public class MainMenu {
 				scanner.nextLine();
 				break;
 			case "4", "four", "viewboard":
+				DisplayMap.displayMap();
+				System.out.println("Press ENTER to continue");
 				scanner.nextLine();
 				break;
 			case "5", "five", "save&quit", "saveandquit":
 				System.out.println("Saving and quitting...");
 				scanner.nextLine();
+				playerTurn = false; //end game
 				break;
 			default:
 				System.out.println(RED + "Invalid entry - Please retry" + RESET);
@@ -264,7 +278,7 @@ public class MainMenu {
 	 */
 	public static void pause(int waitTime) {
 		try {
-			Thread.sleep(waitTime * 1000);
+			Thread.sleep(waitTime * 500);
 		} catch (InterruptedException interruptedException) {
 			interruptedException.printStackTrace();
 		}
@@ -282,5 +296,12 @@ public class MainMenu {
 				return false;
 			}}
 		return true;
+	}
+	
+	/**
+	 * prints a line break
+	 */
+	public static void printBreak() {
+		System.out.println("-------------------------");
 	}
 }

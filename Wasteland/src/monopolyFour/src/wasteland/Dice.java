@@ -3,6 +3,7 @@ package monopolyFour.src.wasteland;
 import java.util.Random;
 
 /**
+ * @author Thomas
  * Contains methods for rolling d6's
  */
 public class Dice {
@@ -12,7 +13,7 @@ public class Dice {
 //	/**
 //	 * Main method testing other methods
 //	 * 
-//	 * @param args
+//	 * @param args 
 //	 */
 //	public static void main(String[] args) {
 //		System.out.println(rollDice());
@@ -46,6 +47,7 @@ public class Dice {
 
 		rollOne = rollDSix();
 		rollTwo = rollDSix();
+		System.out.println("Rolled " + rollOne + " + " + rollTwo);
 
 		return rollOne + rollTwo;
 

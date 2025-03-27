@@ -9,7 +9,7 @@ package monopolyFour.src.wasteland;
 public class Property extends Tile {
 
 	// initialising variables
-	private int areaCost;
+	private int areaCost; 
 	private int upgradeCost;
 	private String areaDescription;
 	private Field field; // comes from separate class field
@@ -224,6 +224,15 @@ public class Property extends Tile {
 		System.out.println("Max Rent: " + getMaxRent());
 		System.out.println("Max Upgrades: " + getMaxUpgrades());
 
+	}
+	
+	
+	@Override
+	/**
+	 * @author Claire
+	 */
+	public String getAreaNameWithColour() {
+		return this.field.getColour().getCode() + getAreaName() + Colour.RESET.getCode();
 	}
 
 }

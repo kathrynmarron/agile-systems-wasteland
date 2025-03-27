@@ -11,7 +11,7 @@ public class LoadingAnimation implements Runnable {
 	public void run() {
 		String baseText = "Loading";
 		int i = 0;
-
+ 
 		while (running) {
 			System.out.print("\r" + baseText + " " + ".".repeat(i % 4)); // Overwrite same line
 			i++;

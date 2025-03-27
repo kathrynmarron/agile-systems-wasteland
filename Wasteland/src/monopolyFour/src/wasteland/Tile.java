@@ -15,7 +15,7 @@ public abstract class Tile {
 	private String areaName;
 	private boolean purchasable;
 
-	/** Abstract constructor with args
+	/** Abstract constructor with args 
 	 * 
 	 * @param areaName
 	 * @param purchasable
@@ -37,6 +37,15 @@ public abstract class Tile {
 	 */
 	public String getAreaName() {
 		return areaName;
+	}
+	
+	/**
+	 * @author Claire
+	 * returns a string of the area name with colour and reset already applied
+	 * @return
+	 */
+	public String getAreaNameWithColour() {
+		return Colour.BOLD.getCode() + areaName + Colour.RESET.getCode();
 	}
 
 	/**
