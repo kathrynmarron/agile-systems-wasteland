@@ -17,9 +17,6 @@ public class Reader {
     public static ArrayList<Tile> tiles = readCSV();
     public static ArrayList<Tile> board = setupBoard(tiles);
 
-    public static void main(String[] args) {
-        displayBoard(board);
-    }
 
     public static ArrayList<Tile> readCSV() {
         String line;

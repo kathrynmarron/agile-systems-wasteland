@@ -25,6 +25,7 @@ public class Player {
 	private int currentBalance;
 	private int playerIndex;
 	private int currentLocationIndex;
+	private Colour colour;
 
 	/**
 	 * default constructor for the player class
@@ -42,13 +43,14 @@ public class Player {
 	 * @param playerIndex
 	 * @param currentLocationIndex
 	 */
-	public Player(String playerName, int currentBalance, int playerIndex, int currentLocationIndex) {
+	public Player(String playerName, int currentBalance, int playerIndex, int currentLocationIndex, Colour colour) {
 		super();
 		this.playerName = playerName;
 		this.currentBalance = currentBalance;
 		this.playerIndex = playerIndex;
 		this.currentLocationIndex = currentLocationIndex;
 		this.ownedProperty = new ArrayList<>();
+		this.colour = colour;
 	}
 
 	public String getPlayerName() {
@@ -181,6 +183,16 @@ public class Player {
     	}
 
     }
+
+
+	public Colour getColour() {
+		return colour;
+	}
+
+
+	public void setColour(Colour colour) {
+		this.colour = colour;
+	}
 
 	
 

@@ -92,13 +92,34 @@ public class MainMenu {
 					} else if (badWords.stream().anyMatch(name.toLowerCase()::contains)) {
 						System.out.println(RED + "Inappropriate name entered! Please enter a different name." + RESET);
 					} else {
+						
+						
+						boolean validColour = false;
+						Colour colour = null;
+						
+						while (!validColour) {
+						
+						System.out.println("Next up - pick a colour from " + RED + " RED " + RESET + GREEN + " GREEN " + RESET + Colour.CYAN.getCode() +  " CYAN " + RESET + Colour.YELLOW.getCode() + " YELLOW" + RESET);
+						String answer = scanner.nextLine();
+						
+						
+						switch (answer.toLowerCase()) {
+						
+						case "red": colour = Colour.RED; validColour = dupeColours(colour); break;
+						case "cyan": colour = Colour.CYAN; validColour = dupeColours(colour); break;
+						case "green": colour = Colour.GREEN; validColour = dupeColours(colour); break;
+						case "yellow": colour = Colour.YELLOW; validColour = dupeColours(colour); break;
+						default: System.out.println("Invalid colour - please pick from the above list!"); answer = scanner.nextLine();
+						
+						}
+						}
 						// Create a new Player object
-						Player player = new Player(name, 0, playerIndex, 0); // Starting balance = 100, location index =
+						Player player = new Player(name, 0, playerIndex, 0, colour); // Starting balance = 100, location index =
 																				// 0
 						player.setPlayerStartingBalance();
 						players.add(player);
 						validName = true;
-					}
+						}
 				}
 			}
 
@@ -127,7 +148,7 @@ public class MainMenu {
 			}
 
 			System.out.println(GREEN + "\nGreat! Let's get started!" + RESET);
-		} catch (InterruptedException interruptedException) {
+			} catch (InterruptedException interruptedException) {
 			Thread.currentThread().interrupt();
 			animation.stop();
 			System.out.println(RED + "Loading interrupted! Please try again." + RESET);
@@ -151,9 +172,9 @@ public class MainMenu {
 	            }
 
 	            System.out.println("\nDisplaying Game Board\n");
-	            pause(2);
+	            pause(1);
 	            System.out.println("\n");
-	            Reader.main(null);
+	            Reader.displayBoard(board);
 	            pause(1);
 	            displayPlayerChoices(player, scanner);
 	        }
@@ -173,7 +194,7 @@ public class MainMenu {
 		boolean playerTurn = true;
 
 		while (playerTurn) {
-			System.out.println("\n" + BOLD + player.getPlayerName().toUpperCase() + " TURN" + RESET + "\n");
+			System.out.println("\n" + BOLD + player.getColour().getCode() + player.getPlayerName().toUpperCase() + " TURN" + RESET + "\n");
 			System.out.println(player.getPlayerName() + "'s current balance is : " + player.getCurrentBalance());
 			System.out.println("What would you like to do:");
 			System.out.println("1. Move " + RED + "(WARNING: Moving will end turn)" + RESET);
@@ -249,4 +270,17 @@ public class MainMenu {
 		}
 	}
 
+	
+	
+	public static boolean dupeColours (Colour colour) {
+		
+		
+		for (Player players : players) {
+			
+			if (colour.equals(players.getColour())) {
+				System.out.println("Sorry you picked a colour that has been chosen");
+				return false;
+			}}
+		return true;
+	}
 }

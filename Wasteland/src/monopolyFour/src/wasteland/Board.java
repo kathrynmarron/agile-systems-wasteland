@@ -13,26 +13,6 @@ public class Board {
 	private static final int PASS_GO_VALUE = 10;
 	private static final int MAX_UPGRADE_LEVEL = 3;
 
-//	/**
-//	 * @param args
-//	 */
-//	public static void main(String[] args) {
-//		displayBoard();
-//		movePlayer(12);
-//	}
-
-	/**
-	 * will display monopoly board
-	 */
-	public static void displayBoard() {
-		System.out.println("Tile 1");
-		System.out.println("Tile 2");
-		System.out.println("Tile 3");
-		System.out.println("Tile 4");
-		System.out.println("Tile...");
-		System.out.println("Last Tile");
-	}
-
 	/**
 	 * display info on tile
 	 */
