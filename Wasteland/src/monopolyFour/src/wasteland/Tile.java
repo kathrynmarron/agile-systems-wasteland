@@ -15,7 +15,7 @@ public abstract class Tile {
 	private String areaName;
 	private boolean purchasable;
 
-	/** Abstract constructor with args 
+	/** Abstract constructor with args
 	 * 
 	 * @param areaName
 	 * @param purchasable
