@@ -1,0 +1,252 @@
+package monopolyFour.src.wasteland;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+/**
+ * The MainMenu class is responsible for presenting the main menu of the
+ * Apoc-opoly game, handling player input for the number of players, gathering
+ * the names of players, and determining the player order based on dice rolls.
+ */
+public class MainMenu {
+
+	// TEXT FORMAT
+	private static final String RED = "\u001B[31m"; // Red
+	private static final String GREEN = "\u001B[32m"; // Green
+	private static final String RESET = "\u001B[0m"; // Reset colour
+	private static final String BOLD = "\u001B[1m"; // Bold
+
+	// LISTS
+	public static ArrayList<Player> players = new ArrayList<>();
+	public static ArrayList<Tile> board = Reader.board;
+
+	/**
+	 * main method for MainMenu class
+	 * 
+	 * @param args
+	 */
+	public static void main(String[] args) {
+		Scanner scanner = new Scanner(System.in);
+		showMenu(scanner); // Call the showMenu method
+
+		pause(3);
+
+		runTurn(players, scanner);
+
+		scanner.close();
+	}
+
+	/**
+	 * Displays the main menu, asks for the number of players, gathers player names,
+	 * rolls dice for each player, and determines the player order.
+	 *
+	 * @param scanner The Scanner object for user input.
+	 */
+	public static void showMenu(Scanner scanner) {
+		int playerCount = 0;
+		boolean validInput = false;
+
+		List<String> badWords = List.of("smelly", "stupid"); // Open for future expansion
+
+		// Start loading animation
+		LoadingAnimation animation = new LoadingAnimation();
+		Thread thread = new Thread(animation);
+		thread.start();
+
+		try {
+			Thread.sleep(5000); // Simulate loading time
+			animation.stop(); // Stop animation
+			System.out.print("\rLoading complete!\n");
+
+			System.out.printf("\n%sWelcome to Apoc-opoly!%s", BOLD, RESET);
+			System.out.printf("\n%sPrepare to rebuild the world.%s", BOLD, RESET);
+			System.out.printf("\n%sHow many players do you have today? (2-4)%s\n", BOLD, RESET);
+
+			// Get the number of players
+			while (!validInput) {
+				String input = scanner.nextLine().trim();
+				try {
+					playerCount = Integer.parseInt(input);
+					if (playerCount >= 2 && playerCount <= 4) {
+						validInput = true;
+					} else {
+						System.out.println(
+								RED + "Invalid player choice - player count must be between 2-4 players.\n" + RESET);
+					}
+				} catch (NumberFormatException numberException) {
+					System.out.println(RED + "Invalid input. Please enter a number between 2 and 4.\n" + RESET);
+				}
+			}
+
+			// Get player names and create Player objects
+			for (int playerIndex = 1; playerIndex <= playerCount; playerIndex++) {
+				boolean validName = false;
+
+				while (!validName) {
+					System.out.println("Enter name for player " + playerIndex + ": ");
+					String name = scanner.nextLine().trim();
+
+					if (players.stream().anyMatch(player -> player.getPlayerName().equalsIgnoreCase(name))) {
+						System.out.println(RED + "Duplicate name entered! Please enter a unique name." + RESET);
+					} else if (badWords.stream().anyMatch(name.toLowerCase()::contains)) {
+						System.out.println(RED + "Inappropriate name entered! Please enter a different name." + RESET);
+					} else {
+						// Create a new Player object
+						Player player = new Player(name, 0, playerIndex, 0); // Starting balance = 100, location index =
+																				// 0
+						player.setPlayerStartingBalance();
+						players.add(player);
+						validName = true;
+					}
+				}
+			}
+
+			// Roll dice for each player to determine order
+			System.out.println("\n" + BOLD + "Let's roll the dice to determine the player order!" + RESET);
+			for (Player player : players) {
+				System.out.println(player.getPlayerName() + ", press Enter to roll the dice...");
+				scanner.nextLine(); // Wait for player to press Enter
+				int roll = Dice.rollTwoDSix(); // Roll two dice
+				player.setPlayerIndex(roll); // Temporarily use playerIndex to store the roll
+				System.out.println(player.getPlayerName() + " rolled a " + roll + "!");
+			}
+
+			// Sort players by their dice rolls (descending order)
+			players.sort((player1, player2) -> Integer.compare(player2.getPlayerIndex(), player1.getPlayerIndex()));
+
+			// Assign final player order
+			for (int playerOrder = 0; playerOrder < players.size(); playerOrder++) {
+				players.get(playerOrder).setPlayerIndex(playerOrder + 1); // Set player index based on sorted order
+			}
+
+			// Display the player order
+			System.out.println("\n" + BOLD + "Player Order:" + RESET);
+			for (Player player : players) {
+				System.out.println("Player " + player.getPlayerIndex() + ": " + player.getPlayerName());
+			}
+
+			System.out.println(GREEN + "\nGreat! Let's get started!" + RESET);
+		} catch (InterruptedException interruptedException) {
+			Thread.currentThread().interrupt();
+			animation.stop();
+			System.out.println(RED + "Loading interrupted! Please try again." + RESET);
+		}
+	}
+
+	/**
+	 * will run game until one player remaining
+	 * 
+	 * @param players
+	 * @author Thomas
+	 */
+	public static void runTurn(List<Player> players, Scanner scanner) {
+	    boolean stillPlaying = true;
+
+	    while (stillPlaying) {
+	        for (Player player : players) {
+	            if (players.size() <= 1) {
+	                stillPlaying = false;
+	                break;
+	            }
+
+	            System.out.println("\nDisplaying Game Board\n");
+	            pause(2);
+	            System.out.println("\n");
+	            Reader.main(null);
+	            pause(1);
+	            displayPlayerChoices(player, scanner);
+	        }
+	    }
+	}
+
+
+	/**
+	 * will display user options for turn
+	 * 
+	 * @param player
+	 * @param scanner
+	 * @author Thomas
+	 */
+	public static void displayPlayerChoices(Player player, Scanner scanner) {
+		String playerChoice;
+		boolean playerTurn = true;
+
+		while (playerTurn) {
+			System.out.println("\n" + BOLD + player.getPlayerName().toUpperCase() + " TURN" + RESET + "\n");
+			System.out.println(player.getPlayerName() + "'s current balance is : " + player.getCurrentBalance());
+			System.out.println("What would you like to do:");
+			System.out.println("1. Move " + RED + "(WARNING: Moving will end turn)" + RESET);
+			System.out.println("2. Trade");
+			System.out.println("3. Upgrade");
+			System.out.println("4. View Board");
+			System.out.println("5. Save & quit\n");
+
+			playerChoice = scanner.nextLine().toLowerCase().trim();
+
+			switch (playerChoice) {
+
+			case "1", "one", "move":
+				System.out.println("Moving player...");
+
+//			System.out.println("Before Moving" + player.getPlayerName());
+//			System.out.println(player.getCurrentLocationIndex());
+
+			player.setCurrentLocationIndex(Board.movePlayer(player.getCurrentLocationIndex(), player));
+//
+			System.out.println("After moving " + BOLD + player.getPlayerName() + RESET + "\n");
+			System.out.println(BOLD + board.get(player.getCurrentLocationIndex()).getAreaName() + RESET + "\n");
+			
+			Tile currentTile = board.get(player.getCurrentLocationIndex());
+			
+			
+			
+			if (board.get(player.getCurrentLocationIndex()).isPurchasable() && currentTile instanceof Property) {
+				BuyOrAuction.playerChoiceProperty(scanner,currentTile , player);
+			} else if (currentTile instanceof Property){
+				RentPaying.payRent(player, (Property) currentTile);
+			} else 
+				
+				System.out.println("Press any key to continue");
+				scanner.nextLine();
+				playerTurn = false;
+				break;
+
+			case "2", "two", "trade":
+				System.out.println("Trading...");
+				// Trade.trade
+				System.out.println("Press any kwy to continue");
+				scanner.nextLine();
+				break;
+			case "3", "three", "upgrade":
+				System.out.println("Upgrading...");
+				// Upgrade.upgrade
+				scanner.nextLine();
+				break;
+			case "4", "four", "viewboard":
+				scanner.nextLine();
+				break;
+			case "5", "five", "save&quit", "saveandquit":
+				System.out.println("Saving and quitting...");
+				scanner.nextLine();
+				break;
+			default:
+				System.out.println(RED + "Invalid entry - Please retry" + RESET);
+			}
+		}
+	}
+
+	/**
+	 * will pause display for passed no. of seconds int waitTime = num of second
+	 * 
+	 * @param waitTime
+	 */
+	public static void pause(int waitTime) {
+		try {
+			Thread.sleep(waitTime * 1000);
+		} catch (InterruptedException interruptedException) {
+			interruptedException.printStackTrace();
+		}
+	}
+
+}
