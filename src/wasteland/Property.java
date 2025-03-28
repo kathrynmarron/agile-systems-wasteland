@@ -1,7 +1,7 @@
 /**
  * 
  */
-package monopolyFour.src.wasteland;
+package wasteland;
 
 /**
  * 
@@ -9,7 +9,7 @@ package monopolyFour.src.wasteland;
 public class Property extends Tile {
 
 	// initialising variables
-	private int areaCost; 
+	private int areaCost;
 	private int upgradeCost;
 	private String areaDescription;
 	private Field field; // comes from separate class field

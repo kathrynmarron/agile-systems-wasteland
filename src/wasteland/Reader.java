@@ -1,4 +1,4 @@
-package monopolyFour.src.wasteland;
+package wasteland;
 
 import java.io.*;
 import java.util.ArrayList;
@@ -9,7 +9,7 @@ import java.util.ArrayList;
 public class Reader {
 
     private final static String FILE_NAME = "GameBoard[1].csv";
-    private final static String FOOD_PRODUCTION = "food_production"; 
+    private final static String FOOD_PRODUCTION = "food_production";
     private final static String WATER_SUPPLY = "water_supply";
     private final static String POWER_GRID = "power_grid";
     private final static String KNOWLEDGE_TECH = "knowledge_tech";

@@ -1,7 +1,7 @@
 /**
  * 
  */
-package monopolyFour.src.wasteland;
+package wasteland;
 
 /**
  * @author James
@@ -14,7 +14,7 @@ public class RentPaying {
 	 * @param player
 	 * @param property
 	 */
-	public static void payRent (Player player, Property property) { 
+	public static void payRent (Player player, Property property) {
 		
 		if (property.getOwner().equals(player)) {
 			System.out.println(player.getPlayerName() + " already owns this tile, moving on!");

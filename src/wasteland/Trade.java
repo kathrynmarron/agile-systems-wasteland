@@ -1,7 +1,7 @@
 /**@author Claire Gadd-Hayward
  * 
  */
-package monopolyFour.src.wasteland;
+package wasteland;
 
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -15,7 +15,7 @@ public class Trade {
 	 * Start the trade between the current player and the others using the publicly
 	 * accessed players list from mainmenu
 	 * 
-	 * @param scanner       - scannner 
+	 * @param scanner       - scannner
 	 * @param currentPlayer - the player whose turn it currently is
 	 */
 	public static void TradeStart(Scanner scanner, Player currentPlayer) {

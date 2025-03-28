@@ -1,4 +1,4 @@
-package monopolyFour.src.wasteland;
+package wasteland;
 
 /**@author jbkeown
  * 
@@ -11,7 +11,7 @@ public enum Field {
     WATER_SUPPLY(Colour.BLUE),
     POWER_GRID(Colour.YELLOW),
     KNOWLEDGE_TECH(Colour.MAGENTA);
- 
+
     private final Colour colour;
 
     Field(Colour colour) {

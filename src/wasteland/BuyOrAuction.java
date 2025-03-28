@@ -1,7 +1,7 @@
 /**
  * 
  */
-package monopolyFour.src.wasteland;
+package wasteland;
 
 import java.util.Scanner;
 
@@ -11,7 +11,7 @@ import java.util.Scanner;
  * 
  */
 public class BuyOrAuction {
- 
+
 
 	public static void playerChoiceProperty (Scanner scanner, Tile tile, Player player) {
 		Property someProperty = null;

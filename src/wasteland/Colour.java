@@ -1,7 +1,7 @@
 /**
  * 
  */
-package monopolyFour.src.wasteland;
+package wasteland;
 
 /**
  * Enum class for colours to be used
@@ -14,7 +14,7 @@ public enum Colour {
 
 	Colour(String code) {
         this.code = code;
-    } 
+    }
 
 	public String getCode() {
 		return code;
