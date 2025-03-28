@@ -4,6 +4,7 @@ import java.io.*;
 import java.util.ArrayList;
 
 /**
+ * @author James
  * Reads the game board from a CSV and sets up the tile list.
  */
 public class Reader {

@@ -5,9 +5,9 @@ package wasteland;
 
 import java.util.Scanner;
 
-/** @author jbkeo
+/** @author James	
  * @author Thomas
- * @author Clurr
+ * @author Claire
  * 
  */
 public class BuyOrAuction {

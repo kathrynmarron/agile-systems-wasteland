@@ -1,7 +1,7 @@
 package wasteland;
 
-/**@author jbkeown
- * 
+/**enum class for each field and its colour
+ * @author jbkeown
  */
 public enum Field {
 	

@@ -28,7 +28,7 @@ public class Trade {
 			if (player.equals(currentPlayer)) { // if the current player then skip
 				continue;
 			}
-			System.out.println(count + ". " + player.getPlayerName());
+			System.out.println(count + ". " + player.getColour().getCode() + player.getPlayerName() + Colour.RESET.getCode());
 			tradePlayers.add(player); // add to a new arraylist of players currently being traded with
 			count++;
 		}
@@ -65,12 +65,19 @@ public class Trade {
 
 	/**
 	 * method to choose the property to trade for
-	 * 
+	 * @author Claire
+	 * @author Kathryn
 	 * @param scanner
 	 * @param chosenPlayer  - player that has been chosen to trade with
 	 * @param currentPlayer - player whose turn it currently is
 	 */
 	public static void chooseProperty(Scanner scanner, Player chosenPlayer, Player currentPlayer) {
+		
+		if (chosenPlayer.getOwnedProperty().isEmpty()) {
+			System.out.println( chosenPlayer.getPlayerName() + " has no properties to trade!");
+			return;
+		}
+		
 		System.out.println("\n-------------");
 		System.out.println(chosenPlayer.getPlayerName() + " owns: ");
 

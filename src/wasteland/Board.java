@@ -6,7 +6,7 @@ package wasteland;
 
 
 /**
- * 
+ * @author Thomas
  */
 public class Board {
 	private static final int MAX_BOARD_SIZE = 12;
@@ -17,7 +17,7 @@ public class Board {
 	 * display info on tile
 	 */
 	public static void displayAreaInfo(Property property) {
-		property.displayInfo();;
+		property.displayInfo();
 
 	}
 

@@ -4,7 +4,9 @@
 package wasteland;
 
 /**
- * 
+ *  this class handles all property tiles and their info
+ * @author Matthew
+ * @author Kathryn
  */
 public class Property extends Tile {
 

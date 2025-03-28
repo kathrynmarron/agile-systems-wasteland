@@ -6,11 +6,13 @@ import java.util.Scanner;
 
 /**
  * The MainMenu class is responsible for presenting the main menu of the
- * Apoc-opoly game, handling player input for the number of players, gathering
+ * wasteland game, handling player input for the number of players, gathering
  * the names of players, and determining the player order based on dice rolls.
+ * 
  * @author Thomas
  * @author James
  * @author Claire
+ * @author Kathryn
  * 
  */
 public class MainMenu {
@@ -63,7 +65,7 @@ public class MainMenu {
 			animation.stop(); // Stop animation
 			System.out.print("\rLoading complete!\n");
 			printBreak();
-			System.out.printf("%sWelcome to Apoc-opoly!%s", BOLD, RESET);
+			System.out.printf("%sWelcome to Wasteland!%s", BOLD, RESET);
 			System.out.printf("\n%sPrepare to rebuild the world.%s\n", BOLD, RESET);
 			printBreak();
 			System.out.printf("\n%sHow many players do you have today? (2-4)%s\n", BOLD, RESET);
@@ -92,39 +94,58 @@ public class MainMenu {
 					System.out.println("Enter name for player " + playerIndex + ": ");
 					String name = scanner.nextLine().trim();
 
-					if (players.stream().anyMatch(player -> player.getPlayerName().equalsIgnoreCase(name))) {
+					if (name.isEmpty()) {
+						System.out.println(RED + "Name cannot be blank! Please enter a valid name." + RESET);
+					} else if (name.length() > 20) {
+						System.out.println(RED + "Name too long (maxiumum 20 characters). Please enter a valid name." + RESET);
+					} else if (players.stream().anyMatch(player -> player.getPlayerName().equalsIgnoreCase(name))) {
 						System.out.println(RED + "Duplicate name entered! Please enter a unique name." + RESET);
 					} else if (badWords.stream().anyMatch(name.toLowerCase()::contains)) {
 						System.out.println(RED + "Inappropriate name entered! Please enter a different name." + RESET);
 					} else {
-						
-						
+
 						boolean validColour = false;
 						Colour colour = null;
-						
+
 						while (!validColour) {
-						
-						System.out.println("Next up - pick a colour from " + RED + " RED " + RESET + GREEN + " GREEN " + RESET + Colour.CYAN.getCode() +  " CYAN " + RESET + Colour.YELLOW.getCode() + " YELLOW" + RESET);
-						String answer = scanner.nextLine();
-						
-						
-						switch (answer.toLowerCase()) {
-						
-						case "red": colour = Colour.RED; validColour = dupeColours(colour); break;
-						case "cyan": colour = Colour.CYAN; validColour = dupeColours(colour); break;
-						case "green": colour = Colour.GREEN; validColour = dupeColours(colour); break;
-						case "yellow": colour = Colour.YELLOW; validColour = dupeColours(colour); break;
-						default: System.out.println("Invalid colour - please pick from the above list!"); answer = scanner.nextLine();
-						
-						}
+
+							System.out.println("Next up - pick a colour from " + RED + " RED " + RESET + GREEN
+									+ " GREEN " + RESET + Colour.CYAN.getCode() + " CYAN " + RESET
+									+ Colour.YELLOW.getCode() + " YELLOW" + RESET);
+							String answer = scanner.nextLine();
+
+							switch (answer.toLowerCase()) {
+
+							case "red":
+								colour = Colour.RED;
+								validColour = dupeColours(colour);
+								break;
+							case "cyan":
+								colour = Colour.CYAN;
+								validColour = dupeColours(colour);
+								break;
+							case "green":
+								colour = Colour.GREEN;
+								validColour = dupeColours(colour);
+								break;
+							case "yellow":
+								colour = Colour.YELLOW;
+								validColour = dupeColours(colour);
+								break;
+							default:
+								System.out.println("Invalid colour - please pick from the above list!");
+								answer = scanner.nextLine();
+
+							}
 						}
 						// Create a new Player object
-						Player player = new Player(name, 0, playerIndex, 0, colour); // Starting balance = 100, location index =
-																				// 0
+						Player player = new Player(name, 0, playerIndex, 0, colour); // Starting balance = 100, location
+																						// index =
+						// 0
 						player.setPlayerStartingBalance();
 						players.add(player);
 						validName = true;
-						}
+					}
 				}
 			}
 
@@ -154,7 +175,7 @@ public class MainMenu {
 			}
 
 			System.out.println(GREEN + "\nGreat! Let's get started!" + RESET);
-			} catch (InterruptedException interruptedException) {
+		} catch (InterruptedException interruptedException) {
 			Thread.currentThread().interrupt();
 			animation.stop();
 			System.out.println(RED + "Loading interrupted! Please try again." + RESET);
@@ -168,27 +189,26 @@ public class MainMenu {
 	 * @author Thomas
 	 */
 	public static void runTurn(List<Player> players, Scanner scanner) {
-	    boolean stillPlaying = true;
+		boolean stillPlaying = true;
 
-	    while (stillPlaying) {
-	        for (Player player : players) {
-	            if (players.size() <= 1) {
-	                stillPlaying = false;
-	                break;
-	            }
+		while (stillPlaying) {
+			for (Player player : players) {
+				if (players.size() <= 1) {
+					stillPlaying = false;
+					break;
+				}
 
-	            printBreak();
-	            System.out.println("\nDisplaying Game Board\n");
-	            printBreak();
-	            pause(1);
-	            System.out.println("\n");
-	            Reader.displayBoard(board);
-	            pause(1);
-	            displayPlayerChoices(player, scanner);
-	        }
-	    }
+				printBreak();
+				System.out.println("\nDisplaying Game Board\n");
+				printBreak();
+				pause(1);
+				System.out.println("\n");
+				Reader.displayBoard(board);
+				pause(1);
+				displayPlayerChoices(player, scanner);
+			}
+		}
 	}
-
 
 	/**
 	 * will display user options for turn
@@ -203,7 +223,8 @@ public class MainMenu {
 
 		while (playerTurn) {
 			printBreak();
-			System.out.println("\n" + BOLD + player.getColour().getCode() + player.getPlayerName().toUpperCase() + "'s TURN" + RESET + "\n");
+			System.out.println("\n" + BOLD + player.getColour().getCode() + player.getPlayerName().toUpperCase()
+					+ "'s TURN" + RESET + "\n");
 			printBreak();
 			player.printCurrentBalance();
 			printBreak();
@@ -224,35 +245,35 @@ public class MainMenu {
 //			System.out.println("Before Moving" + player.getPlayerName());
 //			System.out.println(player.getCurrentLocationIndex());
 
-			player.setCurrentLocationIndex(Board.movePlayer(player.getCurrentLocationIndex(), player));
-			printBreak();
-			System.out.println(player.getColour().getCode() + player.getPlayerName() + RESET + " has landed on " + board.get(player.getCurrentLocationIndex()).getAreaNameWithColour());
-			printBreak();
-			
-			Tile currentTile = board.get(player.getCurrentLocationIndex());
-			
-			
-			
-			if (board.get(player.getCurrentLocationIndex()).isPurchasable() && currentTile instanceof Property) {
-				BuyOrAuction.playerChoiceProperty(scanner,currentTile , player);
-			} else if (currentTile instanceof Property){
-				RentPaying.payRent(player, (Property) currentTile);
-			} else 
-				
-				System.out.println("Press ENTER to continue");
+				player.setCurrentLocationIndex(Board.movePlayer(player.getCurrentLocationIndex(), player));
+				printBreak();
+				System.out.println(player.getColour().getCode() + player.getPlayerName() + RESET + " has landed on "
+						+ board.get(player.getCurrentLocationIndex()).getAreaNameWithColour());
+				printBreak();
+
+				Tile currentTile = board.get(player.getCurrentLocationIndex());
+
+				if (board.get(player.getCurrentLocationIndex()).isPurchasable() && currentTile instanceof Property) {
+					BuyOrAuction.playerChoiceProperty(scanner, currentTile, player);
+				} else if (currentTile instanceof Property) {
+					RentPaying.payRent(player, (Property) currentTile);
+				} else
+
+					System.out.println("Press ENTER to continue");
 				scanner.nextLine();
 				playerTurn = false;
 				break;
 
 			case "2", "two", "trade":
 				System.out.println("Trading...");
-				Trade.TradeStart(scanner,  player);
+				Trade.TradeStart(scanner, player);
 				System.out.println("Press ENTER to continue");
 				scanner.nextLine();
 				break;
 			case "3", "three", "upgrade":
 				System.out.println("Upgrading...");
-				// Upgrade.upgrade
+				Upgrade.startUpgrade(scanner, player);
+				System.out.println("Press ENTER to continue");
 				scanner.nextLine();
 				break;
 			case "4", "four", "viewboard":
@@ -263,7 +284,7 @@ public class MainMenu {
 			case "5", "five", "save&quit", "saveandquit":
 				System.out.println("Saving and quitting...");
 				scanner.nextLine();
-				playerTurn = false; //end game
+				playerTurn = false; // end game
 				break;
 			default:
 				System.out.println(RED + "Invalid entry - Please retry" + RESET);
@@ -284,20 +305,18 @@ public class MainMenu {
 		}
 	}
 
-	
-	
-	public static boolean dupeColours (Colour colour) {
-		
-		
+	public static boolean dupeColours(Colour colour) {
+
 		for (Player players : players) {
-			
+
 			if (colour.equals(players.getColour())) {
 				System.out.println("Sorry you picked a colour that has been chosen");
 				return false;
-			}}
+			}
+		}
 		return true;
 	}
-	
+
 	/**
 	 * prints a line break
 	 */

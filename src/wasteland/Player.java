@@ -7,6 +7,8 @@ import java.util.ArrayList;
 
 
 /**
+ * @author James
+ * @author Matthew
  * concrete base class for player 
  */
 public class Player {
