@@ -1,7 +1,7 @@
 /**
  * @author Claire Gadd-Hayward
  */
-package monopolyFour.src.wasteland;
+package wasteland;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +14,7 @@ public class DisplayMap {
 	private final static int HEIGHT = 13;
 	private final static int WIDTH = 24;
 
-	// shapes 
+	// shapes
 	public static final String MEDIUMSHADE = "\u2593"; // medium shade
 	public static final String LIGHTSHADE = "\u2592"; // light shade
 	public static final String UPGRADE = "\u2726"; // upgrade icon.. star?

@@ -1,4 +1,4 @@
-package monopolyFour.src.wasteland;
+package wasteland;
 
 /**
  * Represents a FreeTile such as Go or Free Parking.
@@ -10,7 +10,7 @@ public class FreeTile extends Tile {
         super(areaName, false);
     }
 
-    @Override 
+    @Override
     public void displayInfo() {
         System.out.println(getAreaName() + ": Special tile with no purchasable status.");
     }

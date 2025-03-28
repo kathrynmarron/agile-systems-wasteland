@@ -1,7 +1,7 @@
 /**
  * 
  */
-package monopolyFour.src.wasteland;
+package wasteland;
 
 /**
  * creation of abstract class to handle areas and

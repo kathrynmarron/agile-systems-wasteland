@@ -1,7 +1,7 @@
 /**
  * 
  */
-package monopolyFour.src.wasteland;
+package wasteland;
 
 import java.util.ArrayList;
 
@@ -9,7 +9,7 @@ import java.util.ArrayList;
 /**
  * concrete base class for player 
  */
-public class Player { 
+public class Player {
 
 	// constants for the starting balance
 

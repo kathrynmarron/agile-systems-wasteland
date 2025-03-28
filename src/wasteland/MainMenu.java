@@ -1,4 +1,4 @@
-package monopolyFour.src.wasteland;
+package wasteland;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,7 +13,7 @@ import java.util.Scanner;
  * @author Claire
  * 
  */
-public class MainMenu { 
+public class MainMenu {
 
 	// TEXT FORMAT
 	private static final String RED = "\u001B[31m"; // Red

@@ -1,12 +1,12 @@
 /**
  * 
  */
-package monopolyFour.src.wasteland;
+package wasteland;
 
 
 
 /**
- *  
+ * 
  */
 public class Board {
 	private static final int MAX_BOARD_SIZE = 12;

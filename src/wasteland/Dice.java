@@ -1,4 +1,4 @@
-package monopolyFour.src.wasteland;
+package wasteland;
 
 import java.util.Random;
 
@@ -13,7 +13,7 @@ public class Dice {
 //	/**
 //	 * Main method testing other methods
 //	 * 
-//	 * @param args 
+//	 * @param args
 //	 */
 //	public static void main(String[] args) {
 //		System.out.println(rollDice());
