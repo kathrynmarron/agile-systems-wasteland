@@ -12,14 +12,14 @@ public class Property extends Tile {
 
 	// initialising variables
 	private int areaCost;
-	private int upgradeCost;
+	private int upgradeCost; //the cost to upgrade property to next level
 	private String areaDescription;
 	private Field field; // comes from separate class field
-	private int rentBaseCost;
-	private int rentCost;
+	private int rentBaseCost; // the base rent amount
+	private int rentCost; //current rent cost
 	private int upgradeStatus;// can be enum but setting as int for now
-	private int maxRent;
-	private int maxUpgrades;
+	private int maxRent; //UNNECESSARY WHY IS THIS STILL HERE ??
+	private int maxUpgrades; //the max number of times it can be upgraded
 
 	// Owner variable sets player object not used in constructor - set later
 	private Player owner;

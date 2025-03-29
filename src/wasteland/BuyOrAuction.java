@@ -68,27 +68,44 @@ public class BuyOrAuction {
 		
 		System.out.println();
 		System.out.println(player.getPlayerName() + " has purchased " + property.getAreaName() + " for $" + property.getAreaCost());
+		System.out.println(player.getPlayerName() + "'s new balance is : $" + player.getCurrentBalance());
 		System.out.println();
 		System.out.println("Press ENTER to continue...");
 	}
 
-	// method to auction property to other players
-
+	/**
+	 * @author Thomas
+	 * @author Claire
+	 * method to auction property to other players
+	 * @param auctioningPlayer
+	 * @param property
+	 * @param scanner
+	 */
 	public static void auctionProperty(Player auctioningPlayer, Property property, Scanner scanner) {
 		for (Player player : MainMenu.players) {
 			if (player.getPlayerName().equals(auctioningPlayer.getPlayerName())) {
 				continue;
 			} else {
+				//check that player can afford otherwise skip
+				if (player.getCurrentBalance() < property.getAreaCost()) {
+					System.out.println(player.getPlayerName() + " cannot afford this property... skipping...");
+					continue;
+				}
 				System.out.println(player.getPlayerName() + " would you like to buy this property?");
 				player.printCurrentBalance();
 				String answer = scanner.nextLine().toLowerCase().trim();
 				if (answer.equals("yes")) {
 					buyProperty(player, property);
+					return;
 				} else {
 					continue;
 				}
 			}
 		}
+		System.out.println();
+		System.out.println("No one has bought " + property.getAreaName() + " returning to gameplay...");
+		System.out.println();
+		System.out.println("Press ENTER to resume");
 	}
 	
 	

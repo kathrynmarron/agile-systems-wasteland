@@ -85,7 +85,7 @@ public class Trade {
 		// if none then cry i guess
 		int count = 0;
 		for (Property property : chosenPlayer.getOwnedProperty()) {
-			System.out.println((count + 1) + ". " + property.getAreaName() + ", $" + property.getAreaCost());
+			System.out.println((count + 1) + ". " + property.getAreaNameWithColour() + ", $" + property.getAreaCost());
 			count++;
 		}
 

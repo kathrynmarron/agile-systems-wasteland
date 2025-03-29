@@ -37,14 +37,6 @@ public class Upgrade {
 			return;
 		}
 
-		// check if property has reached max upgrades
-		if (chosenProperty.getUpgradeStatus() >= chosenProperty.getMaxUpgrades()) {
-			System.out.println(
-					currentPlayer.getColour().getCode() + currentPlayer.getPlayerName() + Colour.RESET.getCode()
-							+ "...Your property has reached maximum upgrades. You're already a God of this land!");
-			scanner.nextLine();
-			return;
-		}
 
 		// processes upgrade
 		confirmAndProcessTheUpgrade(scanner, currentPlayer, chosenProperty);
@@ -57,16 +49,22 @@ public class Upgrade {
 	 */
 	public static void displayOwnedProperties(Player currentPlayer) {
 		System.out.println(currentPlayer.getColour().getCode() + currentPlayer.getPlayerName() + Colour.RESET.getCode()
-				+ "'s owned properties:");
+				+ "'s owned properties:" + Colour.RESET.getCode());
 		System.out.println("----------------------------------");
 
+		//maybe order this based on board index?
 		for (Property property : currentPlayer.getOwnedProperty()) {
-			System.out.println("Property: " + property.getAreaName());
+			System.out.println("Property: " + property.getAreaNameWithColour());
+			if (!ownsAllPropertiesInAField(currentPlayer, property.getField())) {
+				System.out.println("UN-UPGRADABLE" + Colour.GREY.getCode());
+			} else if (maxUpgradedCheck(property)) {
+				System.out.println("ALREADY MAX UPGRADED" + Colour.GREY.getCode());
+			}
 			System.out.println("Field: " + property.getField());
 			System.out.println("Current Upgrade Level: " + property.getUpgradeStatus());
 			System.out.println("Maximum Upgrade Level: " + property.getMaxUpgrades());
 			System.out.println("Current Rent Cost: " + property.getRentCost());
-			System.out.println("Upgrade Cost: " + property.getUpgradeCost());
+			System.out.println("Upgrade Cost: " + property.getUpgradeCost() + Colour.RESET.getCode());
 			System.out.println("----------------------------------");
 		}
 	}
@@ -80,9 +78,8 @@ public class Upgrade {
 	 */
 	public static Property selectPropertyToUpgrade(Scanner scanner, Player currentPlayer) {
 		while (true) {
-			System.out.println(currentPlayer.getColour().getCode() + currentPlayer.getPlayerName()
-					+ Colour.RESET.getCode()
-					+ "...Enter the name of the property you want to upgrade: (Type cancel if you want to exit to Main Menu)");
+			System.out.println(currentPlayer.getPlayerName()
+					+ ", enter the name of the property you want to upgrade: (Type cancel if you want to exit to Main Menu)");
 			String input = scanner.nextLine();
 
 			if (input.equalsIgnoreCase("cancel")) {
@@ -103,20 +100,27 @@ public class Upgrade {
 				continue;
 			}
 
-			System.out.println(currentPlayer.getColour().getCode() + currentPlayer.getPlayerName()
-					+ Colour.RESET.getCode() + "...You selected: " + selectedProperty.getAreaNameWithColour());
+			System.out.println(currentPlayer.getPlayerName() + ", you selected: " + selectedProperty.getAreaNameWithColour());
 
 			// check all properties in a field
 			if (!ownsAllPropertiesInAField(currentPlayer, selectedProperty.getField())) {
-				System.out.println(currentPlayer.getColour().getCode()
-						+ currentPlayer.getPlayerName() + Colour.RESET.getCode()
-						+ "... You must own all properties in the " + selectedProperty.getField()
-						+ " field before you can upgrade!");
+				System.out.println(currentPlayer.getColour().getCode() + currentPlayer.getPlayerName()
+						+ Colour.RESET.getCode() + "... You must own all properties in the "
+						+ selectedProperty.getField() + " field before you can upgrade!");
+				scanner.nextLine();
+				return null;
+			}
+			
+			// check if property has reached max upgrades
+			if (maxUpgradedCheck(selectedProperty)) {
+				System.out.println(
+						currentPlayer.getPlayerName() + "... Your property has reached maximum upgrades. You're already a God of this land!");
 				scanner.nextLine();
 				return null;
 			}
 
-			while (true) {
+			return selectedProperty;
+			/*while (true) { //removing the duplicate 'are you sure' prompts
 				System.out.println("Do you want to confirm upgrade? (yes/no)");
 				String confirm = scanner.nextLine().trim().toLowerCase();
 
@@ -128,8 +132,20 @@ public class Upgrade {
 
 				System.out.println(Colour.RED.getCode() + "ERROR! " + Colour.RESET.getCode()
 						+ " Invalid input. Please type either 'yes' or 'no");
-			}
+			}*/
 		}
+	}
+	
+	/**
+	 * @author Claire
+	 * checks if a property is max upgraded already
+	 * @return true if property is max upgraded already, false if not
+	 */
+	public static boolean maxUpgradedCheck(Property selectedProperty) {
+		if (selectedProperty.getUpgradeStatus() >= selectedProperty.getMaxUpgrades()) {
+			return true;
+		}
+		return false;
 	}
 
 	/**
@@ -167,7 +183,7 @@ public class Upgrade {
 	 * @param property
 	 */
 	public static void confirmAndProcessTheUpgrade(Scanner scanner, Player currentPlayer, Property property) {
-		System.out.println(currentPlayer.getColour().getCode() + currentPlayer.getPlayerName() + Colour.RESET.getCode()
+		System.out.println(currentPlayer.getPlayerName()
 				+ "'s current balance: " + currentPlayer.getCurrentBalance());
 		System.out.println("Upgrade cost: " + property.getUpgradeCost());
 
@@ -181,6 +197,7 @@ public class Upgrade {
 
 		// confirm the upgrade
 		while (true) {
+			System.out.println();
 			System.out.println("Do you want to upgrade... " + property.getAreaNameWithColour() + "? (yes/no)");
 			String answer = scanner.nextLine();
 
@@ -192,19 +209,23 @@ public class Upgrade {
 				property.setRentCost(newRentCost);
 				currentPlayer.removePlayerBalance(property.getUpgradeCost());
 
+				System.out.println();
 				System.out.println("Upgrade successful!");
 				System.out.println("New rent cost: " + newRentCost);
 				System.out.println("New upgrade level : " + newUpgradeStatus);
 				System.out.println("New balance: " + currentPlayer.getCurrentBalance());
 				System.out.println("Upgrades left: " + (property.getMaxUpgrades() - newUpgradeStatus));
+				System.out.println();
 				break;
 			} else if (answer.equalsIgnoreCase("no")) {
 				System.out.println("Upgrade cancelled");
+				return;
 			} else {
 				System.out.println(Colour.RED.getCode() + "ERROR! " + Colour.RESET.getCode()
 						+ " INVALID INPUT! Please enter 'yes' or 'no'.");
 			}
 
+			System.out.println();
 			System.out.println("Press ENTER to continue with your turn");
 			scanner.nextLine();
 
