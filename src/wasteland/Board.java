@@ -10,7 +10,7 @@ package wasteland;
  */
 public class Board {
 	private static final int MAX_BOARD_SIZE = 12;
-	private static final int PASS_GO_VALUE = 10;
+	private static final int PASS_GO_VALUE = 20;
 	private static final int MAX_UPGRADE_LEVEL = 3;
 
 	/**
