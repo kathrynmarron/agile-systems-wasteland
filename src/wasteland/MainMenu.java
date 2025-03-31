@@ -17,12 +17,6 @@ import java.util.Scanner;
  */
 public class MainMenu {
 
-	// TEXT FORMAT
-	private static final String RED = "\u001B[31m"; // Red
-	private static final String GREEN = "\u001B[32m"; // Green
-	private static final String RESET = "\u001B[0m"; // Reset colour
-	private static final String BOLD = "\u001B[1m"; // Bold
-
 	// LISTS
 	public static ArrayList<Player> players = new ArrayList<>();
 	public static ArrayList<Tile> board = Reader.board;
@@ -65,10 +59,10 @@ public class MainMenu {
 			animation.stop(); // Stop animation
 			System.out.print("\rLoading complete!\n");
 			printBreak();
-			System.out.printf("%sWelcome to Wasteland!%s", BOLD, RESET);
-			System.out.printf("\n%sPrepare to rebuild the world.%s\n", BOLD, RESET);
+			System.out.printf("%sWelcome to Wasteland!%s", Colour.BOLD.getCode(), Colour.RESET.getCode());
+			System.out.printf("\n%sPrepare to rebuild the world.%s\n", Colour.BOLD.getCode(), Colour.RESET.getCode());
 			printBreak();
-			System.out.printf("\n%sHow many players do you have today? (2-4)%s\n", BOLD, RESET);
+			System.out.printf("\n%sHow many players do you have today? (2-4)%s\n", Colour.BOLD.getCode(), Colour.RESET.getCode());
 
 			// Get the number of players
 			while (!validInput) {
@@ -79,10 +73,10 @@ public class MainMenu {
 						validInput = true;
 					} else {
 						System.out.println(
-								RED + "Invalid player choice - player count must be between 2-4 players.\n" + RESET);
+								Colour.RED.getCode() + "Invalid player choice - player count must be between 2-4 players.\n" + Colour.RESET.getCode());
 					}
 				} catch (NumberFormatException numberException) {
-					System.out.println(RED + "Invalid input. Please enter a number between 2 and 4.\n" + RESET);
+					System.out.println(Colour.RED.getCode() + "Invalid input. Please enter a number between 2 and 4.\n" + Colour.RESET.getCode());
 				}
 			}
 
@@ -95,13 +89,13 @@ public class MainMenu {
 					String name = scanner.nextLine().trim();
 
 					if (name.isEmpty()) {
-						System.out.println(RED + "Name cannot be blank! Please enter a valid name." + RESET);
+						System.out.println(Colour.RED.getCode() + "Name cannot be blank! Please enter a valid name." + Colour.RESET.getCode());
 					} else if (name.length() > 20) {
-						System.out.println(RED + "Name too long (maxiumum 20 characters). Please enter a valid name." + RESET);
+						System.out.println(Colour.RED.getCode() + "Name too long (maxiumum 20 characters). Please enter a valid name." + Colour.RESET.getCode());
 					} else if (players.stream().anyMatch(player -> player.getPlayerName().equalsIgnoreCase(name))) {
-						System.out.println(RED + "Duplicate name entered! Please enter a unique name." + RESET);
+						System.out.println(Colour.RED.getCode() + "Duplicate name entered! Please enter a unique name." + Colour.RESET.getCode());
 					} else if (badWords.stream().anyMatch(name.toLowerCase()::contains)) {
-						System.out.println(RED + "Inappropriate name entered! Please enter a different name." + RESET);
+						System.out.println(Colour.RED.getCode() + "Inappropriate name entered! Please enter a different name." + Colour.RESET.getCode());
 					} else {
 
 						boolean validColour = false;
@@ -109,9 +103,9 @@ public class MainMenu {
 
 						while (!validColour) {
 
-							System.out.println("Next up - pick a colour from " + RED + " RED " + RESET + GREEN
-									+ " GREEN " + RESET + Colour.CYAN.getCode() + " CYAN " + RESET
-									+ Colour.YELLOW.getCode() + " YELLOW" + RESET);
+							System.out.println("Next up - pick a colour from " + Colour.RED.getCode() + " RED " + Colour.RESET.getCode() + Colour.GREEN.getCode()
+									+ " GREEN " + Colour.RESET.getCode() + Colour.CYAN.getCode() + " CYAN " + Colour.RESET.getCode()
+									+ Colour.YELLOW.getCode() + " YELLOW" + Colour.RESET.getCode());
 							String answer = scanner.nextLine();
 
 							switch (answer.toLowerCase()) {
@@ -150,7 +144,7 @@ public class MainMenu {
 			}
 
 			// Roll dice for each player to determine order
-			System.out.println("\n" + BOLD + "Let's roll the dice to determine the player order!" + RESET);
+			System.out.println("\n" + Colour.BOLD.getCode() + "Let's roll the dice to determine the player order!" + Colour.RESET.getCode());
 			for (Player player : players) {
 				System.out.println();
 				System.out.println(player.getPlayerName() + ", press ENTER to roll the dice...");
@@ -169,16 +163,16 @@ public class MainMenu {
 			}
 
 			// Display the player order
-			System.out.println("\n" + BOLD + "Player Order:" + RESET);
+			System.out.println("\n" + Colour.BOLD.getCode() + "Player Order:" + Colour.RESET.getCode());
 			for (Player player : players) {
 				System.out.println("Player " + player.getPlayerIndex() + ": " + player.getPlayerName());
 			}
 
-			System.out.println(GREEN + "\nGreat! Let's get started!" + RESET);
+			System.out.println(Colour.GREEN.getCode() + "\nGreat! Let's get started!" + Colour.RESET.getCode());
 		} catch (InterruptedException interruptedException) {
 			Thread.currentThread().interrupt();
 			animation.stop();
-			System.out.println(RED + "Loading interrupted! Please try again." + RESET);
+			System.out.println(Colour.RED.getCode() + "Loading interrupted! Please try again." + Colour.RESET.getCode());
 		}
 	}
 
@@ -223,13 +217,13 @@ public class MainMenu {
 
 		while (playerTurn) {
 			printBreak();
-			System.out.println("\n" + BOLD + player.getColour().getCode() + player.getPlayerName().toUpperCase()
-					+ "'s TURN" + RESET + "\n");
+			System.out.println("\n" + Colour.BOLD.getCode() + player.getColour().getCode() + player.getPlayerName().toUpperCase()
+					+ "'s TURN" + Colour.RESET.getCode() + "\n");
 			printBreak();
 			player.printCurrentBalance();
 			printBreak();
 			System.out.println("What would you like to do:");
-			System.out.println("1. Move " + RED + "(WARNING: Moving will end turn)" + RESET);
+			System.out.println("1. Move " + Colour.RED.getCode() + "(WARNING: Moving will end turn)" + Colour.RESET.getCode());
 			System.out.println("2. Trade");
 			System.out.println("3. Upgrade");
 			System.out.println("4. View Board");
@@ -247,7 +241,7 @@ public class MainMenu {
 
 				player.setCurrentLocationIndex(Board.movePlayer(player.getCurrentLocationIndex(), player));
 				printBreak();
-				System.out.println(player.getColour().getCode() + player.getPlayerName() + RESET + " has landed on "
+				System.out.println(player.getColour().getCode() + player.getPlayerName() + Colour.RESET.getCode()+ " has landed on "
 						+ board.get(player.getCurrentLocationIndex()).getAreaNameWithColour());
 				printBreak();
 
@@ -287,7 +281,7 @@ public class MainMenu {
 				playerTurn = false; // end game
 				break;
 			default:
-				System.out.println(RED + "Invalid entry - Please retry" + RESET);
+				System.out.println(Colour.RED.getCode() + "Invalid entry - Please retry" + Colour.RESET.getCode());
 			}
 		}
 	}
