@@ -19,6 +19,7 @@ public class MainMenu {
 
 	// LISTS
 	public static ArrayList<Player> players = new ArrayList<>();
+	public static ArrayList<Player> removedPlayers = new ArrayList<>();
 	public static ArrayList<Tile> board = Reader.board;
 
 	/**
@@ -183,13 +184,12 @@ public class MainMenu {
 	 * @author Thomas
 	 */
 	public static void runTurn(List<Player> players, Scanner scanner) {
-		boolean stillPlaying = true;
 
-		while (stillPlaying) {
+		boolean keepPlaying = true;
+		while (players.size()>1) {
 			for (Player player : players) {
-				if (players.size() <= 1) {
-					stillPlaying = false;
-					break;
+				if (removedPlayers.contains(player)) {//check if player is in the 'removed players' list
+					continue;
 				}
 
 				printBreak();
@@ -199,7 +199,11 @@ public class MainMenu {
 				System.out.println("\n");
 				Reader.displayBoard(board);
 				pause(1);
-				displayPlayerChoices(player, scanner);
+				keepPlaying = displayPlayerChoices(player, scanner);
+			}
+			//remove the players from the remove list after the foreach loop is fininshed to stop concurrent exception
+			for(Player player: removedPlayers) {
+				players.remove(player);
 			}
 		}
 	}
@@ -210,12 +214,12 @@ public class MainMenu {
 	 * @param player
 	 * @param scanner
 	 * @author Thomas
+	 * @return 
 	 */
-	public static void displayPlayerChoices(Player player, Scanner scanner) {
+	public static boolean displayPlayerChoices(Player player, Scanner scanner) {
 		String playerChoice;
-		boolean playerTurn = true;
 
-		while (playerTurn) {
+		while (true) {
 			printBreak();
 			System.out.println("\n" + Colour.BOLD.getCode() + player.getColour().getCode() + player.getPlayerName().toUpperCase()
 					+ "'s TURN" + Colour.RESET.getCode() + "\n");
@@ -227,7 +231,8 @@ public class MainMenu {
 			System.out.println("2. Trade");
 			System.out.println("3. Upgrade");
 			System.out.println("4. View Board");
-			System.out.println("5. Save & quit\n");
+			System.out.println("5. Quit");
+			System.out.println();
 
 			playerChoice = scanner.nextLine().toLowerCase().trim();
 
@@ -255,31 +260,46 @@ public class MainMenu {
 
 					System.out.println("Press ENTER to continue");
 				scanner.nextLine();
-				playerTurn = false;
-				break;
+				return true;
 
 			case "2", "two", "trade":
 				System.out.println("Trading...");
 				Trade.TradeStart(scanner, player);
 				System.out.println("Press ENTER to continue");
 				scanner.nextLine();
-				break;
+				return true;
 			case "3", "three", "upgrade":
 				System.out.println("Upgrading...");
 				Upgrade.startUpgrade(scanner, player);
 				System.out.println("Press ENTER to continue");
 				scanner.nextLine();
-				break;
+				return true;
 			case "4", "four", "viewboard":
 				DisplayMap.displayMap();
 				System.out.println("Press ENTER to continue");
 				scanner.nextLine();
-				break;
-			case "5", "five", "save&quit", "saveandquit":
-				System.out.println("Saving and quitting...");
+				return true;
+			case "5", "five", "save&quit", "saveandquit", "quit", "exit":
+				System.out.println(Colour.RED.getCode() + "Removing player from game..." + Colour.RESET.getCode());
+				System.out.println();
+				
+				//remove player and check there are still at least two players in the game
+				//otherwise end game, remaining player is winner
+				players.remove(player);
+				
+				if(players.size()<2) {
+					System.out.println("Only one player remaining!!");
+					System.out.println();
+					System.out.println(Colour.YELLOW.getCode() + "CONGRATULATIONS!!"+ Colour.RESET.getCode());
+					System.out.println(players.getFirst().getPlayerName() + " is the winner!");
+					return false; //break out of the loop
+				}else {//resume game
+					System.out.println("Press ENTER to continue game");
+				}
+				
 				scanner.nextLine();
-				playerTurn = false; // end game
-				break;
+				
+				return true;
 			default:
 				System.out.println(Colour.RED.getCode() + "Invalid entry - Please retry" + Colour.RESET.getCode());
 			}
