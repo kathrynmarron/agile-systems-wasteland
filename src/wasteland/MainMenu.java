@@ -155,7 +155,7 @@ public class MainMenu {
 				System.out.println();
 				System.out.println(player.getPlayerName() + ", press ENTER to roll the dice...");
 				scanner.nextLine(); // Wait for player to press Enter
-				int roll = Dice.rollTwoDSix(); // Roll two dice
+				int roll = Dice.roll2Dice(); // Roll two dice
 				player.setPlayerIndex(roll); // Temporarily use playerIndex to store the roll
 				System.out.println(player.getPlayerName() + " rolled a " + roll + "!");
 			}

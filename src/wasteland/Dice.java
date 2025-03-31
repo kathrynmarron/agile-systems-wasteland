@@ -4,28 +4,18 @@ import java.util.Random;
 
 /**
  * @author Thomas
- * Contains methods for rolling d6's
+ * Contains methods for rolling dice of custom no of sides
  */
 public class Dice {
-	private static final int MAX_ROLL = 6;
+	private static final int MAX_ROLL = 4;
 	private static final int MIN_ROLL = 1;
 
-//	/**
-//	 * Main method testing other methods
-//	 * 
-//	 * @param args
-//	 */
-//	public static void main(String[] args) {
-//		System.out.println(rollDice());
-//		System.out.println(rollTwoDiceAndAdd());
-//	}
-
 	/**
-	 * roll a single d6
+	 * roll a single dice of custom sides
 	 * 
 	 * @return
 	 */
-	public static int rollDSix() {
+	public static int diceRoll() {
 		int diceRoll;
 
 		Random random = new Random();
@@ -38,15 +28,15 @@ public class Dice {
 	}
 
 	/**
-	 * roll twp d6 and combine
+	 * roll two dice and combine
 	 * 
 	 * @return
 	 */
-	public static int rollTwoDSix() {
+	public static int roll2Dice() {
 		int rollOne, rollTwo;
 
-		rollOne = rollDSix();
-		rollTwo = rollDSix();
+		rollOne = diceRoll();
+		rollTwo = diceRoll();
 		System.out.println("Rolled " + rollOne + " + " + rollTwo);
 
 		return rollOne + rollTwo;
