@@ -215,7 +215,7 @@ public class Upgrade {
 				System.out.println();
 				System.out.println("Upgrade successful!");
 				if(property.getUpgradeStatus() == 4) {//if on the mega upgrade
-					System.out.println(Colour.GREEN.getCode() + "CONGRATULATIONS!! You have fulled restored this area!!" + Colour.RESET.getCode());
+					System.out.println(Colour.GREEN.getCode() + "CONGRATULATIONS!! You have fully restored this area!!" + Colour.RESET.getCode());
 				}
 				System.out.println("New rent cost: " + newRentCost);
 				System.out.println("New upgrade level : " + newUpgradeStatus);

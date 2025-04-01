@@ -225,7 +225,7 @@ public class Controller {
 		while (true) {
 			printBreak();
 			System.out.println("\n" + Colour.BOLD.getCode() + player.getColour().getCode() + player.getPlayerName().toUpperCase()
-					+ "'s TURN" + Colour.RESET.getCode() + "\n");
+					+ "'S TURN" + Colour.RESET.getCode() + "\n");
 			printBreak();
 			player.printCurrentBalance();
 			printBreak();
@@ -270,25 +270,25 @@ public class Controller {
 				Trade.TradeStart(scanner, player);
 				System.out.println("Press ENTER to continue");
 				scanner.nextLine();
-				return true;
+				break;
 			case "3", "three", "upgrade":
 				System.out.println("Upgrading...");
 				Upgrade.startUpgrade(scanner, player);
 				System.out.println("Press ENTER to continue");
 				scanner.nextLine();
-				return true;
+				break;
 			case "4", "four", "viewboard":
 				DisplayMap.displayMap();
 				System.out.println("Press ENTER to continue");
 				scanner.nextLine();
-				return true;
+				break;
 			case "5", "five", "save&quit", "saveandquit", "quit", "exit":
 				System.out.println(Colour.RED.getCode() + "Removing player from game..." + Colour.RESET.getCode());
 				System.out.println();
 				
 				//remove player and check there are still at least two players in the game
 				//otherwise end game, remaining player is winner
-				players.remove(player);
+				removedPlayers.add(player);
 				
 				if(players.size()<2) {
 					System.out.println("Only one player remaining!!");
@@ -300,6 +300,7 @@ public class Controller {
 					return false; //break out of the loop
 				}else {//resume game
 					System.out.println("Press ENTER to continue game");
+					
 				}
 				
 				scanner.nextLine();
@@ -307,6 +308,7 @@ public class Controller {
 				return true;
 			default:
 				System.out.println(Colour.RED.getCode() + "Invalid entry - Please retry" + Colour.RESET.getCode());
+				break;
 			}
 		}
 	}

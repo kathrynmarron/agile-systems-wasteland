@@ -169,11 +169,11 @@ public class Player {
     		moneyIsZero();
  
     	} else if (currentBalance <= ZER0_BALANCE && ownedProperty.size()==0) {
-    		System.out.println(playerName +" is bankrupt - you are out!");
+    		System.out.println(Colour.RED.getCode() + playerName +" is bankrupt - you are out!" + Colour.RESET.getCode());
     		//remember to remove player from the player index
     		
     		//Come back to this!
-    		Controller.players.remove(this.playerIndex);
+    		Controller.removedPlayers.add(this);
     	}
 
     }
