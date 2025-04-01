@@ -35,7 +35,7 @@ public class DisplayMap {
 		//MainMenu.board; //the board tiles
 		//make a list of properties
 		ArrayList<Property> properties = new ArrayList<Property>();
-		for (Tile tile : MainMenu.board) {
+		for (Tile tile : Controller.board) {
 			if (tile instanceof Property) {
 				properties.add((Property)tile);
 			}
@@ -88,7 +88,7 @@ public class DisplayMap {
 	 * @return
 	 */
 	public static String colourOnProperty(int propertyIndex) {
-		for(Player player: MainMenu.players) {
+		for(Player player: Controller.players) {
 			if (player.getCurrentLocationIndex() == propertyIndex) {
 				return player.getColour().getCode();
 			}

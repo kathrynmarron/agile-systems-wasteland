@@ -173,7 +173,7 @@ public class Player {
     		//remember to remove player from the player index
     		
     		//Come back to this!
-    		MainMenu.players.remove(this.playerIndex);
+    		Controller.players.remove(this.playerIndex);
     	}
 
     }

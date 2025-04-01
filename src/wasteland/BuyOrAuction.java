@@ -82,7 +82,7 @@ public class BuyOrAuction {
 	 * @param scanner
 	 */
 	public static void auctionProperty(Player auctioningPlayer, Property property, Scanner scanner) {
-		for (Player player : MainMenu.players) {
+		for (Player player : Controller.players) {
 			if (player.getPlayerName().equals(auctioningPlayer.getPlayerName())) {
 				continue;
 			} else {

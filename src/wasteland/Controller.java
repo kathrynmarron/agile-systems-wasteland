@@ -15,7 +15,7 @@ import java.util.Scanner;
  * @author Kathryn
  * 
  */
-public class MainMenu {
+public class Controller {
 
 	// LISTS
 	public static ArrayList<Player> players = new ArrayList<>();
@@ -309,7 +309,7 @@ public class MainMenu {
 	/**
 	 * will pause display for passed no. of seconds int waitTime = num of second
 	 * 
-	 * @param waitTime
+	 * @param waitTime - number of seconds
 	 */
 	public static void pause(int waitTime) {
 		try {
