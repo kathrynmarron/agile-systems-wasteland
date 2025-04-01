@@ -21,6 +21,9 @@ public class Controller {
 	public static ArrayList<Player> players = new ArrayList<>();
 	public static ArrayList<Player> removedPlayers = new ArrayList<>();
 	public static ArrayList<Tile> board = Reader.board;
+	
+	//shapes
+	public static final String STAR = "\u2605";
 
 	/**
 	 * main method for MainMenu class
@@ -290,8 +293,10 @@ public class Controller {
 				if(players.size()<2) {
 					System.out.println("Only one player remaining!!");
 					System.out.println();
-					System.out.println(Colour.YELLOW.getCode() + "CONGRATULATIONS!!"+ Colour.RESET.getCode());
+					System.out.println(Colour.YELLOW.getCode() + STAR +  " CONGRATULATIONS "+ STAR + Colour.RESET.getCode());
 					System.out.println(players.getFirst().getPlayerName() + " is the winner!");
+					System.out.println();
+					System.out.println(Colour.YELLOW.getCode() + "The world will forever remember your name!" + Colour.RESET.getCode());
 					return false; //break out of the loop
 				}else {//resume game
 					System.out.println("Press ENTER to continue game");
