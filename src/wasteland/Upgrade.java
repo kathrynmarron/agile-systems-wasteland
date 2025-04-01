@@ -185,6 +185,9 @@ public class Upgrade {
 	public static void confirmAndProcessTheUpgrade(Scanner scanner, Player currentPlayer, Property property) {
 		System.out.println(currentPlayer.getPlayerName()
 				+ "'s current balance: " + currentPlayer.getCurrentBalance());
+		if(property.getUpgradeStatus() == 3) {//if on the mega upgrade
+			System.out.println("You're about to fully restore this area!");
+		}
 		System.out.println("Upgrade cost: " + property.getUpgradeCost());
 
 		if (currentPlayer.getCurrentBalance() < property.getUpgradeCost()) {
@@ -211,6 +214,9 @@ public class Upgrade {
 
 				System.out.println();
 				System.out.println("Upgrade successful!");
+				if(property.getUpgradeStatus() == 4) {//if on the mega upgrade
+					System.out.println(Colour.GREEN.getCode() + "CONGRATULATIONS!! You have fulled restored this area!!" + Colour.RESET.getCode());
+				}
 				System.out.println("New rent cost: " + newRentCost);
 				System.out.println("New upgrade level : " + newUpgradeStatus);
 				System.out.println("New balance: " + currentPlayer.getCurrentBalance());

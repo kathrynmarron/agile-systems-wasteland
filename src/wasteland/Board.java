@@ -72,7 +72,7 @@ public class Board {
 
 		int newPosition, movement;
 
-		movement = Dice.rollTwoDSix();
+		movement = Dice.roll2Dice();
 		// System.out.println(movement);
 		newPosition = startingPosition + movement;
 

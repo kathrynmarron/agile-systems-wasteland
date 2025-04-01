@@ -15,8 +15,8 @@ public class DisplayMap {
 	private final static int WIDTH = 24;
 
 	// shapes
-	public static final String MEDIUMSHADE = "\u2593"; // medium shade
-	public static final String LIGHTSHADE = "\u2592"; // light shade
+	public static final String MEDIUM_SHADE = "\u2593"; // medium shade
+	public static final String LIGHT_SHADE = "\u2592"; // light shade
 	public static final String UPGRADE = "\u2726"; // upgrade icon.. star?
 	public static final String OWNED = "\u25A0";// player owned icon filled
 	public static final String PLAYER = "\u25CF"; // player icon
@@ -35,7 +35,7 @@ public class DisplayMap {
 		//MainMenu.board; //the board tiles
 		//make a list of properties
 		ArrayList<Property> properties = new ArrayList<Property>();
-		for (Tile tile : MainMenu.board) {
+		for (Tile tile : Controller.board) {
 			if (tile instanceof Property) {
 				properties.add((Property)tile);
 			}
@@ -88,7 +88,7 @@ public class DisplayMap {
 	 * @return
 	 */
 	public static String colourOnProperty(int propertyIndex) {
-		for(Player player: MainMenu.players) {
+		for(Player player: Controller.players) {
 			if (player.getCurrentLocationIndex() == propertyIndex) {
 				return player.getColour().getCode();
 			}
@@ -216,7 +216,7 @@ public class DisplayMap {
 			case 3:
 				line.append("|");
 				for (int x = 1; x < width - 1; x++) {
-					line.append(iconColour(MEDIUMSHADE, tileColour));
+					line.append(iconColour(MEDIUM_SHADE, tileColour));
 				}
 				line.append("|");
 				break;
@@ -253,7 +253,7 @@ public class DisplayMap {
 				line.append("|");
 				for (int x = 1; x < width - 1; x++) {
 					if (!ownedColour.equals("NONE")) {
-						line.append(iconColour(LIGHTSHADE, ownedColour));
+						line.append(iconColour(LIGHT_SHADE, ownedColour));
 					} else {
 						line.append(" ");
 					}

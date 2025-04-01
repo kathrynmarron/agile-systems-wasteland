@@ -24,7 +24,7 @@ public class Trade {
 		ArrayList<Player> tradePlayers = new ArrayList<Player>();
 		// display list of players here
 		int count = 1;
-		for (Player player : MainMenu.players) {
+		for (Player player : Controller.players) {
 			if (player.equals(currentPlayer)) { // if the current player then skip
 				continue;
 			}
@@ -46,10 +46,10 @@ public class Trade {
 			} else if (answer.equals("1")) {
 				chosenPlayer = tradePlayers.get(0);
 				valid = true;
-			} else if (answer.equals("2") && MainMenu.players.size() > 2) { // three player game
+			} else if (answer.equals("2") && Controller.players.size() > 2) { // three player game
 				chosenPlayer = tradePlayers.get(1);
 				valid = true;
-			} else if (answer.equals("3") && MainMenu.players.size() > 3) {// four player game
+			} else if (answer.equals("3") && Controller.players.size() > 3) {// four player game
 				chosenPlayer = tradePlayers.get(2);
 				valid = true;
 			} else {
