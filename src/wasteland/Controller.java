@@ -19,7 +19,6 @@ public class Controller {
 
 	// LISTS
 	public static ArrayList<Player> players = new ArrayList<>();
-	public static ArrayList<Player> removedPlayers = new ArrayList<>();
 	public static ArrayList<Tile> board = Reader.board;
 	
 	//shapes
@@ -189,9 +188,12 @@ public class Controller {
 	public static void runTurn(List<Player> players, Scanner scanner) {
 
 		boolean keepPlaying = true;
-		while (players.size()>1) {
+		while (keepPlaying) {
 			for (Player player : players) {
-				if (removedPlayers.contains(player)) {//check if player is in the 'removed players' list
+				if (!player.isPlaying()) {//check if player is in the 'removed players' list
+					continue;
+				}
+				if (!keepPlaying) {
 					continue;
 				}
 
@@ -204,10 +206,7 @@ public class Controller {
 				pause(1);
 				keepPlaying = displayPlayerChoices(player, scanner);
 			}
-			//remove the players from the remove list after the foreach loop is fininshed to stop concurrent exception
-			for(Player player: removedPlayers) {
-				players.remove(player);
-			}
+			
 		}
 	}
 
@@ -283,33 +282,53 @@ public class Controller {
 				scanner.nextLine();
 				break;
 			case "5", "five", "save&quit", "saveandquit", "quit", "exit":
-				System.out.println(Colour.RED.getCode() + "Removing player from game..." + Colour.RESET.getCode());
-				System.out.println();
-				
-				//remove player and check there are still at least two players in the game
-				//otherwise end game, remaining player is winner
-				removedPlayers.add(player);
-				
-				if(players.size()<2) {
-					System.out.println("Only one player remaining!!");
-					System.out.println();
-					System.out.println(Colour.YELLOW.getCode() + STAR +  " CONGRATULATIONS "+ STAR + Colour.RESET.getCode());
-					System.out.println(players.getFirst().getPlayerName() + " is the winner!");
-					System.out.println();
-					System.out.println(Colour.YELLOW.getCode() + "The world will forever remember your name!" + Colour.RESET.getCode());
-					return false; //break out of the loop
-				}else {//resume game
-					System.out.println("Press ENTER to continue game");
+					return removePlayer(player); 
 					
-				}
-				
-				scanner.nextLine();
-				
-				return true;
 			default:
 				System.out.println(Colour.RED.getCode() + "Invalid entry - Please retry" + Colour.RESET.getCode());
 				break;
 			}
+		}
+	}
+	
+	/**
+	 * removes the player and checks if there are at least 2 players left or it will end the game + do congrats
+	 * @param player
+	 * @return true if there are at least two players, false if there is only one player remaining (game should end)
+	 */
+	public static boolean removePlayer(Player player) {
+		System.out.println();
+		System.out.println(Colour.RED.getCode() + "Removing player from game..." + Colour.RESET.getCode());
+		System.out.println();
+		
+		//set player is playing to false
+		//check if theres only one player remaining
+		player.setPlaying(false);
+		
+		int count = 0;
+		for (Player playerInGame : players) {
+			if (playerInGame.isPlaying()) {
+				count++;
+			}
+		}
+		
+		if(count <2) {
+			System.out.println("Only one player remaining!!");
+			System.out.println();
+			System.out.println(Colour.YELLOW.getCode() + STAR +  " CONGRATULATIONS "+ STAR + Colour.RESET.getCode());
+			for (Player playerInGame : players) {
+				if (playerInGame.isPlaying()) {
+					System.out.println(playerInGame.getPlayerName() + " is the winner!");
+				}
+			}
+			
+			System.out.println();
+			System.out.println(Colour.YELLOW.getCode() + "The world will forever remember your name!" + Colour.RESET.getCode());
+			return false;
+		}else {//resume game
+			System.out.println("Press ENTER to continue game");
+			return true;
+			
 		}
 	}
 
@@ -326,6 +345,11 @@ public class Controller {
 		}
 	}
 
+	/**
+	 * checks to see if colour has already been chosen
+	 * @param colour
+	 * @return
+	 */
 	public static boolean dupeColours(Colour colour) {
 
 		for (Player players : players) {

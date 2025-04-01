@@ -28,6 +28,8 @@ public class Player {
 	private int playerIndex;
 	private int currentLocationIndex;
 	private Colour colour;
+	
+	private boolean playing = true;
 
 	/**
 	 * default constructor for the player class
@@ -86,6 +88,24 @@ public class Player {
 	public void setCurrentLocationIndex(int currentLocationIndex) {
 		this.currentLocationIndex = currentLocationIndex;
 	}
+	
+
+
+	/**
+	 * @return the playing
+	 */
+	public boolean isPlaying() {
+		return playing;
+	}
+
+
+	/**
+	 * @param playing the playing to set
+	 */
+	public void setPlaying(boolean playing) {
+		this.playing = playing;
+	}
+
 
 	// generic method for adding funds from the player's balance
 	public void addPlayerBalance(int balanceToAdd) {
@@ -173,7 +193,7 @@ public class Player {
     		//remember to remove player from the player index
     		
     		//Come back to this!
-    		Controller.removedPlayers.add(this);
+    		Controller.removePlayer(this);
     	}
 
     }
