@@ -196,6 +196,17 @@ public class Controller {
 				if (!keepPlaying) {
 					continue;
 				}
+				int count = 0;
+				for (Player playerInGame : players) {
+					if (playerInGame.isPlaying()) {
+						count++;
+					}
+				}
+				
+				if(count <2) {
+					keepPlaying = false;
+					continue;
+				}
 
 				printBreak();
 				System.out.println("\nDisplaying Game Board\n");

@@ -42,7 +42,7 @@ public class Trade {
 			String answer = scanner.nextLine();
 			if (answer.equals(String.valueOf(count))) { // if the value is of the exit
 				System.out.println("QUITTING....");
-				break;
+				return;
 			} else if (answer.equals("1")) {
 				chosenPlayer = tradePlayers.get(0);
 				valid = true;
