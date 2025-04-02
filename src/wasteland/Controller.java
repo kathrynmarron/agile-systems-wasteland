@@ -261,6 +261,7 @@ public class Controller {
 				printBreak();
 				System.out.println(player.getColour().getCode() + player.getPlayerName() + Colour.RESET.getCode()+ " has landed on "
 						+ board.get(player.getCurrentLocationIndex()).getAreaNameWithColour());
+				board.get(player.getCurrentLocationIndex()).displayInfo();
 				printBreak();
 
 				Tile currentTile = board.get(player.getCurrentLocationIndex());

@@ -209,22 +209,13 @@ public class Property extends Tile {
 		this.owner = owner;
 	}
 
-//method to display all area information for properties
+	/**
+	 * method to display all area information for properties
+	 * @author Claire
+	 */
 	@Override
 	public void displayInfo() {
-		System.out.println("\n--- Property Info ---");
-		System.out.println("Property name: " + getAreaName());
-		System.out.println("Description: " + getAreaDescription());
-		System.out.println("Cost: " + getAreaCost());
-		System.out.println("Upgrade Cost: " + getUpgradeCost());
-		System.out.println("Purchasable: " + isPurchasable());
-		System.out.println("Owner: " + getOwner().getPlayerName());
-		System.out.println("Field: " + getField());
-		System.out.println("Base Rent: " + getRentBaseCost());
-		System.out.println("Rent Cost(current): " + getRentCost());
-		System.out.println("Upgrade Status: " + getUpgradeStatus());
-		System.out.println("Max Rent: " + getMaxRent());
-		System.out.println("Max Upgrades: " + getMaxUpgrades());
+		System.out.println(getAreaName() + ": " + getAreaDescription());
 
 	}
 	
